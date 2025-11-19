@@ -18,7 +18,31 @@ const setCliente = async (req, res) => {
     return ( { "update" : true } )
 }
 
+const getClienteCodigo = async (req, res) => {
+
+    let rows
+
+    try {
+        const [value] = await pool.query('call sp_getClienteCodigo(?,?)', [req.body.correo])
+        rows = value
+    } catch (error) {
+        return ({"error" : "El servidor no esta disponible"} )
+    }
+
+
+    if (rows[0][0].codigo)
+        return ({ "id": rows[0][0].id,"codigo" : rows[0][0].codigo})
+
+    if (typeof rows[0] != 'undefined')
+        return ({"error" : rows[0][0].error})
+}
+
+const getClienteCodigoValidar = async (req, res) => {
+    const rows = await pool.query('call sp_getCliente(?,?)', [ ...Object.values( req.body ) ])
+    return ( rows[0] )
+}
+
 export const service = {
-    getCliente, setCliente,
+    getCliente, setCliente,getClienteCodigo
 
 }

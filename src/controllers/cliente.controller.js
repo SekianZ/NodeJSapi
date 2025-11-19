@@ -16,7 +16,16 @@ const setCliente = async (req, res) => {
     res.send( { success, data, message } )
 }
 
-export const controller = {
-    getCliente, setCliente,
+const getClienteCodigo = async (req, res) => {
+    const rows = await service.getClienteCodigo(req, res)
+    console.log(rows)
+    const success = rows[0].length > 0
+    const data = success ? rows[0][0] : null
+    const message = success ? "Cliente generado" : rows.error ? rows.error : "No se pudo generar el código"
+    res.send( { success, data, message } )
+}
 
+
+export const controller = {
+    getCliente, setCliente, getClienteCodigo
 }
